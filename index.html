@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>词汇总览 · CL Vocab Catalogue</title>
+<meta name="description" content="What Chinese vocabulary BVSS students learn, course by course and unit by unit (G1, G2, G3, Higher Chinese, Sec 1–4), with the 2027 term for each unit. Built from the CL unit's Vocab Summit word lists.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23a3122a'/%3E%3Cpath d='M8 30 L17 14 L23 23 L27 18 L33 30 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261201">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="inner top-row">
+    <a class="brand" href="./" aria-label="词汇总览, home">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><rect width="40" height="40" rx="8" fill="var(--acc)"/><path d="M8 30 L17 14 L23 23 L27 18 L33 30 Z" fill="var(--paper)"/></svg>
+      <span><b>词汇总览</b><small>CL vocab catalogue · Sec 1–4 · 2021 syllabus · BVSS</small></span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <a href="#when" data-view="when">何时学 · When</a>
+      <a href="#unit" data-view="unit">按单元 · By unit</a>
+      <a href="#table" data-view="table">中英对照 · Chinese–English</a>
+      <a href="#about" data-view="about">说明 · About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="inner">
+  <section class="controls" id="controls" aria-label="Search and filter">
+    <label class="search"><span class="sr">Search</span>
+      <input type="search" id="q" placeholder="搜索词语、拼音或英文 · search a word, pinyin or English" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="filters">
+      <div class="chips" id="fCourse" role="group" aria-label="Course"></div>
+      <div class="chips" id="fLevel" role="group" aria-label="Level"></div>
+      <div class="chips" id="fType" role="group" aria-label="Type"></div>
+    </div>
+    <div class="summary"><span id="count" aria-live="polite"></span>
+      <span class="actions"><button class="link" id="csvBtn" type="button">Download CSV</button><button class="link" id="printBtn" type="button">Print</button></span>
+    </div>
+  </section>
+
+  <p class="loading" id="loading">Loading the catalogue…</p>
+  <section id="view-when" class="view" hidden></section>
+  <section id="view-unit" class="view" hidden></section>
+  <section id="view-table" class="view" hidden></section>
+
+  <section id="view-about" class="view prose" hidden>
+    <h1>About this catalogue</h1>
+    <p class="lede">What Chinese vocabulary a BVSS student is expected to learn, by course, year, 2027 term and unit. Prepared 1 Dec 2026 for the BVSS MTL department. A sister to the ML catalogue <a href="https://kaixinbuilds.github.io/ml-kosa-kata/">Lumbung Kata</a> and the TL catalogue <a href="https://kaixinbuilds.github.io/tl-sorkalanjiyam/">சொற்களஞ்சியம்</a>.</p>
+    <div class="callout"><b>In short.</b> CL is the one MTL language with a complete word list. Every word here comes from the CL unit's <a href="https://btvssclunit.github.io/VocabSummit/">词山学海 · Vocab Summit</a>, which students use for practice. This page shows the same words as a plain catalogue, so teachers can see at a glance what is taught by when. Nothing is marked unknown: every word sits in a unit, and every unit has a 2027 term.</div>
+    <h2>Where the words come from</h2>
+    <ul>
+      <li><b>Word lists.</b> Vocab Summit's 词语总表 for G1, G2, G3 and Higher CL, drawn from the 2021 CPDD textbook texts (中一 to 中四). Each word keeps its Vocab Summit id (for example <code>G3-0001</code>), its pinyin, part of speech, a Chinese explanation and an English gloss.</li>
+      <li><b>Sections.</b> Each unit is split by the textbook section the word comes from (for example 生活空间, 阅读空间), with the text title.</li>
+      <li><b>Terms.</b> From the "Units and teaching weeks" row of the 2027 CL schemes of work (one per course). Sec 4 finishes new content by Term 2.</li>
+    </ul>
+    <h2>How to use it</h2>
+    <ul>
+      <li><a href="#when">When</a> counts the words for each course and year, term by term.</li>
+      <li><a href="#unit">By unit</a> lists the words for each unit, grouped by 2027 term.</li>
+      <li><a href="#table">Chinese–English</a> is a plain two-language table. Use the course and year filters, then Print or Download CSV.</li>
+      <li>For students' practice, flashcards and games, use <a href="https://btvssclunit.github.io/VocabSummit/">Vocab Summit</a>.</li>
+    </ul>
+    <h2>Rebuilding</h2>
+    <p>The data is rebuilt from Vocab Summit's <code>data/*.json</code> and the 2027 SOW workbooks with <code>tools/build_cl.py</code>. When Vocab Summit's word lists change, run it again. No student data is stored or published.</p>
+  </section>
+</main>
+<script src="assets/app.js?v=20261201"></script>
+</body>
+</html>
